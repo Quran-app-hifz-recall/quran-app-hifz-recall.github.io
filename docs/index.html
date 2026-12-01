@@ -512,6 +512,7 @@ const arNum = n => String(n).replace(/\d/g, d => AR_DIGITS[d]);
 const qlink = (s, a) => `https://quran.com/${s}/${a}`;
 const BASMALA = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
 let IN_CLAUDE = !!(window.claude && window.claude.use);
+const MOVED = false;  // build.py switches this on for the copy left at the app's old address
 const PWA = true;  // build.py switches this on for the installable web app in docs/
 // Some phone browsers give a file opened from a messenger or file manager no storage; test once and warn.
 const CAN_STORE = (() => { try { localStorage.setItem('hifz.t', '1'); const ok = localStorage.getItem('hifz.t') === '1'; localStorage.removeItem('hifz.t'); return ok; } catch(e){ return false; } })();
@@ -554,7 +555,7 @@ const L = {
     sources:'Sources', srcText:'Arabic text: Madinah Mushaf (Hafs ʿan ʿĀṣim) and font by the King Fahd Complex, via Quran.com.',
     srcTr:'Translations: Saheeh International (English), Elmir Kuliev (Russian), Khalifa Altay (Kazakh). Word-by-word meanings: Quran.com (English).',
     wbwNote:'', loading:'Loading…', install:'Works offline. Keep this file on your phone and open it in your browser.',
-    noStore:'This browser cannot save progress for a file opened this way. Open the file in Chrome or Firefox, or save a backup in Settings before closing.',
+    moved:'The app has moved. Save a backup in Settings, then open the new address, load the backup there and install the app again:', noStore:'This browser cannot save progress for a file opened this way. Open the file in Chrome or Firefox, or save a backup in Settings before closing.',
     installTitle:'Install on your phone', installWhy:'Once installed, the app opens from your home screen and works without internet.', installBtn:'Install app',
     iosHint:'In Safari, tap the Share button, then “Add to Home Screen”.', androidHint:'Open the browser menu (⋮) and choose “Install app” or “Add to Home screen”.',
     installedNote:'Installed. Open it from your home screen, even without internet.', offlineReady:'Saved on this device. Works without internet.', offlinePreparing:'Saving for offline use…',
@@ -603,7 +604,7 @@ const L = {
     sources:'Источники', srcText:'Арабский текст: Мединский мусхаф (Хафс от Асыма) и шрифт Комплекса короля Фахда, через Quran.com.',
     srcTr:'Переводы: Эльмир Кулиев (русский), Saheeh International (английский), Халифа Алтай (казахский). Пословные значения: Quran.com (на английском).',
     wbwNote:'Значение слова дано на английском.', loading:'Загрузка…', install:'Работает без интернета. Храните этот файл на телефоне и открывайте его в браузере.',
-    noStore:'Этот браузер не может сохранять прогресс для файла, открытого таким способом. Откройте файл в Chrome или Firefox либо сохраните копию в настройках перед закрытием.',
+    moved:'Приложение переехало. Сохраните копию в настройках, затем откройте новый адрес, загрузите там копию и установите приложение заново:', noStore:'Этот браузер не может сохранять прогресс для файла, открытого таким способом. Откройте файл в Chrome или Firefox либо сохраните копию в настройках перед закрытием.',
     installTitle:'Установить на телефон', installWhy:'После установки приложение открывается с главного экрана и работает без интернета.', installBtn:'Установить приложение',
     iosHint:'В Safari нажмите «Поделиться», затем «На экран „Домой“».', androidHint:'Откройте меню браузера (⋮) и выберите «Установить приложение» или «Добавить на главный экран».',
     installedNote:'Установлено. Открывайте с главного экрана, даже без интернета.', offlineReady:'Сохранено на устройстве. Работает без интернета.', offlinePreparing:'Сохранение для работы без интернета…',
@@ -652,7 +653,7 @@ const L = {
     sources:'Дереккөздер', srcText:'Араб мәтіні: Мәдина мұсхафы (Хафс Асымнан) және Король Фаһд кешенінің қарпі, Quran.com арқылы.',
     srcTr:'Аудармалар: Халифа Алтай (қазақша), Эльмир Кулиев (орысша), Saheeh International (ағылшынша). Сөзбе-сөз мағыналар: Quran.com (ағылшынша).',
     wbwNote:'Сөздің мағынасы ағылшынша берілген.', loading:'Жүктелуде…', install:'Интернетсіз жұмыс істейді. Бұл файлды телефонда сақтап, браузерде ашыңыз.',
-    noStore:'Бұл браузер осылай ашылған файлдың үлгерімін сақтай алмайды. Файлды Chrome немесе Firefox браузерінде ашыңыз, не жабар алдында баптаулардан көшірмесін сақтаңыз.',
+    moved:'Қолданба жаңа мекенжайға көшті. Баптаулардан көшірмені сақтап, жаңа мекенжайды ашыңыз, көшірмені сонда жүктеп, қолданбаны қайта орнатыңыз:', noStore:'Бұл браузер осылай ашылған файлдың үлгерімін сақтай алмайды. Файлды Chrome немесе Firefox браузерінде ашыңыз, не жабар алдында баптаулардан көшірмесін сақтаңыз.',
     installTitle:'Телефонға орнату', installWhy:'Орнатқаннан кейін қолданба басты экраннан ашылып, интернетсіз жұмыс істейді.', installBtn:'Қолданбаны орнату',
     iosHint:'Safari-де «Бөлісу» (Share / «Поделиться») түймесін басып, «Add to Home Screen» («На экран „Домой“») тармағын таңдаңыз.', androidHint:'Браузер мәзірін (⋮) ашып, «Қолданбаны орнату» немесе «Негізгі экранға қосу» тармағын таңдаңыз.',
     installedNote:'Орнатылды. Интернет болмаса да, басты экраннан ашыңыз.', offlineReady:'Құрылғыда сақталды. Интернетсіз жұмыс істейді.', offlinePreparing:'Интернетсіз жұмыс үшін сақталуда…',
@@ -804,7 +805,7 @@ function toast(html){ const t = $('#toast'); t.innerHTML = html; t.hidden = fals
 
 /* ---------- recitation audio: saved on the phone (IndexedDB) or streamed from Quran.com ---------- */
 const AUDIO_BASE = 'https://verses.quran.com/Alafasy/mp3/';
-const APP_URL = 'https://diarmadiev09-netizen.github.io/hifz-recall/';
+const APP_URL = 'https://quran-app-hifz-recall.github.io/';
 const BYTES_PER_MS = 16.1;  // the Alafasy files are 128 kbit/s
 const akey = (s, a) => String(s).padStart(3, '0') + String(a).padStart(3, '0');
 const saved = new Set();    // keys of āyāt whose recitation is saved on this device
@@ -1470,8 +1471,9 @@ function render(scrollTop){
   document.querySelectorAll('.nav button').forEach(b => { if (b.dataset.mode === S.mode) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const warn = !CAN_STORE && !IN_CLAUDE && !storeWarnClosed
     ? `<section class="card warn"><p style="margin:0">${T('noStore')}</p><button class="btn" id="closeWarn" type="button">OK</button></section>` : '';
+  const moved = MOVED ? `<section class="card warn"><p style="margin:0">${T('moved')} <a href="${APP_URL}">${APP_URL.replace('https://', '')}</a></p></section>` : '';
   const views = { listen: renderListen, recall: renderRecall, fade: renderFade, next: renderNext, progress: renderProgress };
-  $('#main').innerHTML = warn + (views[S.mode] || renderRecall)();
+  $('#main').innerHTML = moved + warn + (views[S.mode] || renderRecall)();
   if (scrollTop) window.scrollTo({ top: 0 });
   if (S.mode === 'listen') { LP.word = null; LP.hl = ''; lpUI(); }
 }

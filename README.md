@@ -3,7 +3,7 @@
 Memorise the Quran with active recall and spaced review, on your phone, without internet.
 Interface in Kazakh, Russian and English.
 
-**Open the app:** https://diarmadiev09-netizen.github.io/hifz-recall/
+**Open the app:** https://quran-app-hifz-recall.github.io/
 
 ## Install on a phone
 
